@@ -15,19 +15,9 @@ class ConfigController extends Controller
      */
     public function index()
     {
-        $config = Config::find(1);
+        $config = Config::find(1) ?? new Config();
 
         return view('backend.config.create', compact('config'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     *
-     * @return \Illuminate\Http\Response
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -66,50 +56,5 @@ class ConfigController extends Controller
         }
 
         return redirect()->route('refectory_config.index');
-    }
-
-    /**
-     * Display the specified resource.
-     *
-     * @param  \App\Models\Config  $config
-     * @return \Illuminate\Http\Response
-     */
-    public function show(Config $config)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     *
-     * @param  \App\Models\Config  $config
-     * @return \Illuminate\Http\Response
-     */
-    public function edit(Config $config)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @param  \App\Models\Config  $config
-     * @return \Illuminate\Http\Response
-     */
-    public function update(Request $request, Config $config)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     *
-     * @param  \App\Models\Config  $config
-     * @return \Illuminate\Http\Response
-     */
-    public function destroy(Config $config)
-    {
-        //
     }
 }

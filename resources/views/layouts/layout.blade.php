@@ -13,8 +13,9 @@
     <title>@yield('title')</title>
     <style>
         img#logo {
-            max-width:150px;
+            max-width:60px;
             width: auto;
+            margin-left: 120%;
         }
     </style>
     @stack('css')
