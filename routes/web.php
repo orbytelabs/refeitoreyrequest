@@ -63,6 +63,12 @@ Route::group(["middleware" => "auth"], function () {
         Route::post("/transfer",                                                       ["as" => "refectory_request.trasnfer", "uses" => "RequestController@Transfer"]);
     });
 
+    // Pedidos
+    Route::group(["prefix" => "orders"], function () {
+        Route::get("/",                                                               ["as" => "orders.index", "uses" => "OrderController@index"]);
+        Route::get("/list",                                                           ["as" => "orders.list", "uses" => "OrderController@list"]);
+    });
+
     // Produtos
     Route::group(["prefix" => "products"], function () {
         Route::get("/",                                                               ["as" => "types.index", "uses" => "ProductController@index"]);
