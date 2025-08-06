@@ -23,7 +23,7 @@
     <link href="{{url ('vendor/font-awesome-4.7/css/font-awesome.min.css') }}" rel="stylesheet" media="all">
     <link href="{{url ('vendor/font-awesome-5/css/fontawesome-all.min.css') }}" rel="stylesheet" media="all">
     <link href="{{url ('vendor/mdi-font/css/material-design-iconic-font.min.css') }}" rel="stylesheet" media="all">
-    
+
     <!-- Toastr CSS-->
     <link href="/js/extra-libs/toastr/dist/build/toastr.min.css" rel="stylesheet">
     <!-- Bootstrap CSS-->
@@ -34,7 +34,7 @@
     <!-- Vendor CSS-->
     <link href="{{url ('vendor/bootstrap-progressbar/bootstrap-progressbar-3.3.4.min.css') }}" rel="stylesheet" media="all">
     <link href="{{url ('vendor/wow/animate.css') }}" rel="stylesheet" media="all">
-    <link href="{{url ('vendor/css-hamburgers/hamburgers.min.cs') }}" rel="stylesheet" media="all">
+    {{-- <link href="{{url ('vendor/css-hamburgers/hamburgers.min.cs') }}" rel="stylesheet" media="all"> --}}
     <link href="{{url ('vendor/slick/slick.css') }}" rel="stylesheet" media="all">
     <link href="{{url ('vendor/select2/select2.min.css') }}" rel="stylesheet" media="all">
     <link href="{{url ('vendor/perfect-scrollbar/perfect-scrollbar.css') }}" rel="stylesheet" media="all">
@@ -84,7 +84,7 @@
                             </li>
                             <li>
                                 <a href="{{route('types.index')}}">
-                                    <i class="fas fa-coffee"></i>Tipos</a>
+                                    <i class="fas fa-coffee"></i>Produtos</a>
                             </li>
                             <li>
                                 <a href="{{route('sectors.index')}}">
@@ -141,20 +141,20 @@
                         </li>
                         <li>
                             <a href="{{route('refectory_employee.index')}}">
-                                <i class="fas  fa-users"></i>Funcionários</a>
+                                <i class="fas  fa-users"></i>Clientes</a>
                         </li>
-                        <li>
+                        {{-- <li>
                             <a href="{{route('users.index')}}">
                                 <i class="fas fa-user"></i>Usuarios</a>
-                        </li>
+                        </li> --}}
                         <li>
                             <a href="{{route('types.index')}}">
-                                <i class="fas fa-coffee"></i>Tipos</a>
+                                <i class="fas fa-coffee"></i>Produtos</a>
                         </li>
-                        <li>
+                        {{-- <li>
                             <a href="{{route('sectors.index')}}">
                                 <i class="fas fa-flag"></i>Setores</a>
-                        </li>
+                        </li> --}}
                     </ul>
                 </nav>
             </div>
@@ -168,7 +168,7 @@
                 <div class="section__content section__content--p30">
                     <div class="container-fluid">
                     <div class="header-wrap">
-                        <h4>Sistema de Gestão de Refeições</h4>
+                        <h4>Sistema de Gestão de Lanches</h4>
                            <div class="header-button">
                                <div class="account-wrap">
                                    <div class="account-item clearfix js-item-menu">
@@ -193,14 +193,10 @@
                                                    <h5 class="name">
                                                        <a href="#">{{$twoNames}}</a>
                                                    </h5>
-                                                   <!-- <span class="email">{{Auth::user()->email}}</span> -->
                                                </div>
                                            </div>
                                            <div class="account-dropdown__body">
-                                               <div class="account-dropdown__item">
-                                                   <a href="#">
-                                                       <i class="zmdi zmdi-account"></i>Atender</a>
-                                               </div>
+
                                                <div class="account-dropdown__item">
                                                    <a href="{{route('refectory_config.index')}}">
                                                        <i class="zmdi zmdi-settings"></i>Configurações</a>
@@ -259,25 +255,17 @@
     <script src="{{url ('vendor/bootstrap-4.1/popper.min.js') }}"></script>
     <script src="{{url ('vendor/bootstrap-4.1/bootstrap.min.js') }}"></script>
     <!-- Vendor JS       -->
-    <script src="{{url ('vendor/slick/slick.min.js') }}">
-    </script>
+    <script src="{{url ('vendor/slick/slick.min.js') }}"></script>
     <script src="{{url ('vendor/wow/wow.min.js') }}"></script>
     <script src="{{url ('vendor/animsition/animsition.min.js') }}"></script>
-    <script src="{{url ('vendor/bootstrap-progressbar/bootstrap-progressbar.min.js') }}">
-    </script>
+    <script src="{{url ('vendor/bootstrap-progressbar/bootstrap-progressbar.min.js') }}"></script>
     <script src="{{url ('vendor/counter-up/jquery.waypoints.min.js') }}"></script>
-    <script src="{{url ('vendor/counter-up/jquery.counterup.min.js') }}">
-    </script>
+    <script src="{{url ('vendor/counter-up/jquery.counterup.min.js') }}"></script>
     <script src="{{url ('vendor/circle-progress/circle-progress.min.js') }}"></script>
     <script src="{{url ('vendor/perfect-scrollbar/perfect-scrollbar.js') }}"></script>
     <script src="{{url ('vendor/chartjs/Chart.bundle.min.js') }}"></script>
-    <script src="{{url ('vendor/select2/select2.min.js') }}">
-    </script>
-    
-    <script>
-        
-
-    </script>
+    <script src="{{url ('vendor/select2/select2.min.js') }}"></script>
+    <script src="{{asset ('js/plugin.js') }}"></script>
 
     <!-- Main JS-->
     <script src="{{url ('js/main.js') }}"></script>

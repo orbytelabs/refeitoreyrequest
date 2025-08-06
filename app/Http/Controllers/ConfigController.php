@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Config;
+use Exception;
 use Illuminate\Http\Request;
 
 class ConfigController extends Controller
@@ -15,7 +16,7 @@ class ConfigController extends Controller
     public function index()
     {
         $config = Config::find(1);
-        
+
         return view('backend.config.create', compact('config'));
     }
 
@@ -39,20 +40,18 @@ class ConfigController extends Controller
     {
         $input = $request->all();
 
-        if($input['config_ini_lunch'] >= $input['config_ini_dinner'] || $input['config_end_lunch'] >= $input['config_ini_dinner']){
+        if ($input['config_ini_lunch'] >= $input['config_ini_dinner'] || $input['config_end_lunch'] >= $input['config_ini_dinner']) {
             abort(400, 'Ação não permitida.');
-        }
-        elseif($input['config_ini_lunch'] >= $input['config_end_lunch']){
+        } elseif ($input['config_ini_lunch'] >= $input['config_end_lunch']) {
             abort(400, 'Ação não permitida.');
-        }
-        elseif($input['config_ini_dinner'] >= $input['config_end_dinner']){
+        } elseif ($input['config_ini_dinner'] >= $input['config_end_dinner']) {
             abort(400, 'Ação não permitida.');
         }
         try {
 
             $config = Config::updateOrCreate(
                 [
-                    'id_config' => 1 
+                    'id_config' => 1
                 ],
                 [
                     'config_value' => $input['config_value'],
@@ -60,16 +59,13 @@ class ConfigController extends Controller
                     'config_end_lunch' => $input['config_end_lunch'],
                     'config_ini_dinner' => $input['config_ini_dinner'],
                     'config_end_dinner' => $input['config_end_dinner']
-                ]);
-
-        }catch(Exception $e)
-
-        {
+                ]
+            );
+        } catch (Exception $e) {
             return false;
         }
 
         return redirect()->route('refectory_config.index');
-
     }
 
     /**

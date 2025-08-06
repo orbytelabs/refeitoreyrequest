@@ -82,7 +82,7 @@ Setores
 </div>
 <!-- /.modal -->
 
-<!-- Modal editar tipos -->
+<!-- Modal editar produtos -->
 <div id="modal-edit-sector" class="modal fade" tabindex="-1"
     aria-labelledby="info-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
@@ -181,7 +181,7 @@ Setores
                 dataSrc: 'data'
               },
               columns: [
-                    { data: 'id_sector'}, 
+                    { data: 'id_sector'},
                     { data: 'sector_description'},
                     { data: null, render: function(data, idx, tp){
                         return '<div  class="action-btn" style="float: right; font-size: 22px;">'
@@ -189,7 +189,7 @@ Setores
                                     +'<i class="fa fa-edit"></i>'
                                 +'</a>'
                                 +'<a href="javascript:void(0)" onclick="openModalDeleteSector('+data.id_sector+')" class="text-danger delete ms-2">'
-                                    +'<i class="fa fa-ban"></i>'
+                                    +'<i class="fa fa-trash"></i>'
                                 +'</a>'
                                 +'</div>';
                     }},
@@ -205,7 +205,7 @@ Setores
         function deleteSector(){
 
           var id_sector = $("#modal-delete-sector-id").val();
-            
+
           $.ajax({
             url : "sectors/sectors_delete/"+id_sector,
             type : 'delete',
@@ -225,7 +225,7 @@ Setores
             setTimeout(() => {
                 listSectors();
             }, 500);
-           
+
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
@@ -251,7 +251,7 @@ Setores
             // chamar função de erro
             errormsg("Ocorreu um erro!!");
           });
-        
+
         }
 
         function updateSector(){
@@ -276,7 +276,7 @@ Setores
             setTimeout(() => {
                 listSectors();
             }, 500);
-           
+
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
@@ -305,7 +305,7 @@ Setores
             $('#list-sectors').DataTable().destroy()
             $("#modal-create-sector").modal('hide');
             location.reload(true);
-            
+
             setTimeout(() => {
                 listSectors();
             }, 500);

@@ -2,7 +2,7 @@
 @push('css')
 @endpush
 @section('title')
-  Solicitações diaria
+  Pedidos do Dia
 @endsection
 @section('content')
   <!-- Column -->
@@ -11,21 +11,20 @@
     <div class="container-fluid">
       <div class="col-lg-12">
         <div class="card" >
-          <div class="card-header">Solicitações dos Funcionarios</div>
+          <div class="card-header">Pedidos do dia</div>
             <div class="card-body">
               <div class="card-title">
-                  <h3 class="text-center title-2">Solicitações do Dia</h3>
+                  <h3 class="text-center title-2">Pedidos</h3>
               </div>
               <hr>
               <table id="list-request" class="table">
                   <thead class="thead-dark">
                       <tr>
-                      <th scope="col">Matricula</th>
-                      <th scope="col">Solicitante</th>
-                      <th scope="col">Setor</th>
+                      <th scope="col">ID</th>
+                      <th scope="col">Cliente</th>
+                      <th scope="col">Qtd Produtos</th>
+                      <th scope="col">Valor</th>
                       <th scope="col">Status</th>
-                      <th scope="col">Refeição</th>
-                      <th scope="col">Tipo</th>
                       <th scope="col">Ações</th>
                       </tr>
                   </thead>
@@ -52,7 +51,7 @@
             </div>
             <div class="modal-body">
                 <h5 class="mt-0"></h5>
-                <p>Refeição entregue com sucesso.
+                <p>Pedido entregue com sucesso.
                 </p>
             </div>
             <div class="modal-footer">
@@ -74,13 +73,13 @@
           @csrf
             <input type="hidden" id="modal-delete-request-id_request">
             <div class="modal-header modal-colored-header bg-danger text-white">
-                <h4 class="modal-title" id="danger-header-modalLabel" style="color:white;">Cancelar requisição
+                <h4 class="modal-title" id="danger-header-modalLabel" style="color:white;">Cancelar Pedido
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
             <div class="modal-body">
                 <h5 class="mt-0">Atenção! </h5>
-                <p>Você esta prestes a informar o descate de uma refeição, essa ação é irreversível e o valor será cobrado do solicitante!
+                <p>Você esta prestes a informar o cancelamento de um pedido, essa ação será irreversívle!
                 </p>
                 <p>
                   Deseja prosseguir com a ação?
@@ -98,58 +97,13 @@
 </div>
 <!-- /.modal -->
 
-<!-- Modal Transferir Requisição -->
-<div id="modal-transfer-request" class="modal fade" tabindex="-1"
-    aria-labelledby="danger-header-modalLabel" aria-hidden="true">
-    <div class="modal-dialog">
-        <div class="modal-content">
-          @csrf
-            <div class="modal-header modal-colored-header bg-primary text-white">
-                <h4 class="modal-title" id="danger-header-modalLabel" style="color:white;">Transferir refeição
-                </h4>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <div class="card">
-                    <div class="card-header">
-                          <i class="fa fa-user"></i>
-                          <strong class="card-title pl-2">Dados do novo funcionario</strong>
-                      </div>
-                      <div class="card-body">
-                        <div class="row">
-                            <div class="col-md-4 s">
-                                <input type="hidden" id="id_employee">
-                                <input type="hidden" id="id_request">
-                                <input type="text" id="employee_code" name="request_code" onkeyup="findEmployee()" placeholder="Matricula" class="form-control">
-                                <div class="card-body text-secondary"></div>
-                            </div>
-                            <div class="col-md-8 s">
-                              <div class="location text-sm-center">
-                                <input type="text" id="label-name"  placeholder="Nome do colaborador" class="form-control" disabled>
-                            </div>
-                        </div>
-                      </div>
-                  </div>
-                </div>
-              <div class="modal-footer">
-                <button type="button" class="btn text-secondary btn-light-secondary"
-                    data-bs-dismiss="modal">VOLTAR</button>
-                <button type="button" onclick="Transfer()" class="btn btn-primary font-medium">Transferir</button>
-            </div>
-        </div>
-        <!-- /.modal-content -->
-    </div>
-    <!-- /.modal-dialog -->
-</div>
-<!-- /.modal -->
-
 @endsection
 
 @push('scripts')
     <script>
         $(function(){
             listRequest();
-          
+
         });
         $(document).ready(function(){
           $('#list-request_wrapper').css('overflow', 'auto')
@@ -189,22 +143,12 @@
                     }if(data == 2){
                       return '<span class="badge badge-success">Entregue</span>'
                     } if(data == 3){
-                      return '<span class="badge badge-danger">Descartado</span>'
-                    }
-                    if(data == 4){
-                      return '<span class="badge badge-primary">Transferido</span>'
-                    }
-                  }},
-                  { data: 'is_dinner', render: function(data, idx, tp){
-                    if(data == 1){
-                      return '<span class="badge badge-primary">Janta</span>'
-                    }if(data == 0){
-                      return '<span class="badge badge-success">Almoço</span>'
+                      return '<span class="badge badge-danger">Cancelado</span>'
                     }
                   }},
                   { data: 'type_description'},
                   { data: null, render: function(data, idx, tp){
-                    
+
                     if(data.request_status == 1){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="javascript:void(0)" onclick="ApproveRequest('+data.id_request+')" class="text-success edit">'
@@ -214,9 +158,9 @@
                                 +'<i class="fas fa-exchange-alt"></i> '
                               +'</a>'
                               +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id_request+')" class="text-danger delete ms-2">'
-                                +'<i class="fa fa-ban"></i>'
+                                +'<i class="fa fa-trash"></i>'
                               +'</a>'
-                              
+
                             +'</div>';
                     }else{
                       return null;
@@ -224,9 +168,9 @@
                   }},
               ]
           });
-          
+
         }
-        
+
         function openModalDeleteRequest(id_request){
           $("#modal-delete-request").modal('show');
           $("#modal-delete-request-id_request").val(id_request);
@@ -255,14 +199,14 @@
             $("#id_employee").val(data.id_employee);
           })
           .fail(function(jqXHR, textStatus, msg){
-            // chamar função de erro 
+            // chamar função de erro
             errormsg();
           });
         }
-        
+
 
         function deleteRequest(){
-          
+
           var id_request = $("#modal-delete-request-id_request").val();
           $.ajax({
             url : "/refectory_request/request_status_delete/"+id_request,
@@ -277,13 +221,13 @@
               successmsg("Refeição cancelada com sucesso!!!");
 
               $('#list-request').DataTable().destroy()
-              $("#modal-delete-request").modal('hide'); 
+              $("#modal-delete-request").modal('hide');
                 setTimeout(() => {
                   listRequest();
                 }, 500);
           })
           .fail(function(jqXHR, textStatus, msg){
-            // chamar função de erro 
+            // chamar função de erro
             errormsg();
           });
         }
@@ -303,7 +247,7 @@
             setTimeout(() => {
               listRequest();
             }, 500);
-           
+
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
@@ -324,7 +268,7 @@
             .done(function(msg){
               $('#list-request').DataTable().destroy()
             $("#modal-transfer-request").modal('hide');
-            
+
             setTimeout(() => {
                 listRequest();
             }, 500);

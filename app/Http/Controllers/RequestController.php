@@ -22,26 +22,15 @@ class RequestController extends Controller
     public function index()
     {
 
-        // Pegar todos os tipos de refeições
+        // Pegar todos os produtos de refeições
         $types = Types::all();
         $sectors = Sector::all();
-        $config = Config::find(1);
-        // date_default_timezone_set('America/Sao_Paulo');
-    
-        if( date('H:i') >= date('H:i', strtotime($config['config_ini_lunch'])) && date('H:i') <=  date('H:i', strtotime($config['config_end_lunch']))){
-            
-            return view('frontend.request', compact('types', 'config','sectors'));
-        }
-        elseif(date('H:i') >= date('H:i', strtotime($config['config_ini_dinner'])) && date('H:i') <=  date('H:i', strtotime($config['config_end_dinner']))){
+        date_default_timezone_set('America/Sao_Paulo');
 
-            return view('frontend.request', compact('types', 'config', 'sectors'));
-
-        }
         // puxar os dados necessarios para retornar junta da tela de requisição
         $erro = 'Você não pode realizar solicitações agora';
 
-        return view('frontend.request', compact('types', 'config','erro','sectors'));
-
+        return view('frontend.request', compact('types', 'erro', 'sectors'));
     }
 
     /**
@@ -54,7 +43,8 @@ class RequestController extends Controller
         //
     }
 
-    public function Transfer(Request $request){
+    public function Transfer(Request $request)
+    {
 
         $input = $request->all();
 
@@ -73,12 +63,11 @@ class RequestController extends Controller
             'request_status' => 2,
             'request_value' => $request['request_value'],
             'is_dinner' => $request['is_dinner'],
-            
+
 
         ]);
 
         return true;
-
     }
 
     /**
@@ -94,8 +83,7 @@ class RequestController extends Controller
         $is_lunch = 0;
 
 
-        if($input['type_select'] == 0 or  $input['sector_select'] == 0)
-        {
+        if ($input['type_select'] == 0 or  $input['sector_select'] == 0) {
             return redirect('/')->with('warning', 'Preencha todos os campos para solicitar');
         }
 
@@ -108,41 +96,39 @@ class RequestController extends Controller
             'request_value' => $input['model-request-value'],
             'is_dinner' => 0
         );
-        if( date('H:i') >= date('H:i', strtotime($config['config_ini_dinner'])) && date('H:i') <=  date('H:i', strtotime($config['config_end_dinner']))){
-            $Requests['is_dinner'] = 1; 
+        if (date('H:i') >= date('H:i', strtotime($config['config_ini_dinner'])) && date('H:i') <=  date('H:i', strtotime($config['config_end_dinner']))) {
+            $Requests['is_dinner'] = 1;
             $is_dinner = 1;
         }
 
-        if( date('H:i') >= date('H:i', strtotime($config['config_ini_lunch'])) && date('H:i') <=  date('H:i', strtotime($config['config_end_lunch']))){
-            $Requests['is_dinner'] = 0; 
+        if (date('H:i') >= date('H:i', strtotime($config['config_ini_lunch'])) && date('H:i') <=  date('H:i', strtotime($config['config_end_lunch']))) {
+            $Requests['is_dinner'] = 0;
             $is_lunch = 1;
         }
 
-        if(empty($is_dinner) && empty($is_lunch)){
+        if (empty($is_dinner) && empty($is_lunch)) {
             return redirect('/');
         }
-    
+
 
         try {
             $request = Requests::create($Requests);
 
             return redirect('/')->with(array(
-                'success'=> 'Refeição solicitada com sucesso',
+                'success' => 'Refeição solicitada com sucesso',
                 'id_request' => $request->id_request,
                 'data_request' => $request->created_at,
                 'data_day' => $request->request_date
 
             ));
-
-        }catch(Exception $e){
+        } catch (Exception $e) {
             $code = $e->errorInfo[1];
             $message = $code == 1062 ? 'Refeição já foi solicitada!' : $e->errorInfo[2];
-           
-            
-            
+
+
+
             return redirect('/')->with('warning', $message);
         }
-
     }
 
     /**
@@ -153,7 +139,7 @@ class RequestController extends Controller
      */
     public function show(Request $request)
     {
-      return view('backend.requests.index');
+        return view('backend.requests.index');
     }
 
 
@@ -161,28 +147,28 @@ class RequestController extends Controller
     {
 
         $requesition = Requests::selectRaw("id_request, request_status,is_dinner, emp.employee_sector, emp.employee_code, emp.employee_name, tp.type_description,sec.sector_description")
-                            ->leftJoin('employees as emp', 'requests.id_employee', '=', 'emp.id_employee' )
-                            ->leftJoin('sectors as sec', 'requests.id_sector', '=', 'sec.id_sector' )
-                            ->leftJoin('types as tp', 'requests.id_type', '=', 'tp.id_type')
-                            ->get()->toArray();
+            ->leftJoin('employees as emp', 'requests.id_employee', '=', 'emp.id_employee')
+            ->leftJoin('sectors as sec', 'requests.id_sector', '=', 'sec.id_sector')
+            ->leftJoin('types as tp', 'requests.id_type', '=', 'tp.id_type')
+            ->get()->toArray();
 
         $table = [
-        "draw" => $request->input('draw'),
-        "recordsTotal" => count($requesition),
-        "recordsFiltered" => count($requesition),
-        'data' => $requesition,
+            "draw" => $request->input('draw'),
+            "recordsTotal" => count($requesition),
+            "recordsFiltered" => count($requesition),
+            'data' => $requesition,
         ];
-        
+
         return $table;
     }
-        /**
-         * 
+    /**
+     *
      * Display the specified resource.
      *
      * @param  \App\Models\Requests  $requests
      * @return \Illuminate\Http\Response
      */
-   
+
 
     /**
      * Show the form for editing the specified resource.
@@ -217,135 +203,129 @@ class RequestController extends Controller
     {
         //
     }
-    public function requestsOfDay(){
+    public function requestsOfDay()
+    {
 
         return view('backend.requests.requestOfDay');
     }
 
-    public function filterRequest(){
-        $tipo='day'; //via GET
-        $dataI= date('Y-m-d 00:00:00');
-        $dataF= date('Y-m-d 23:59:59');
-        $m='m'; //ou via post ex: 02, 03
+    public function filterRequest()
+    {
+        $tipo = 'day'; //via GET
+        $dataI = date('Y-m-d 00:00:00');
+        $dataF = date('Y-m-d 23:59:59');
+        $m = 'm'; //ou via post ex: 02, 03
 
-        switch($tipo){
+        switch ($tipo) {
             case 'week':
-                $dataI= (new Carbon)->subDays(7)->startOfDay()->toDateString() .' 00:00:00';  //calcular ultimos 7 dias
-                $dataF= (new Carbon)->now()->endOfDay()->toDateString() . ' 23:59:59';
-            break;
-            case 'mouth': 
-                $dataI= date('Y-'.$m.'-01 00:00:00');
-                $dataF= date('Y-'.$m.'-31 23:59:59');
-            break;
+                $dataI = (new Carbon)->subDays(7)->startOfDay()->toDateString() . ' 00:00:00';  //calcular ultimos 7 dias
+                $dataF = (new Carbon)->now()->endOfDay()->toDateString() . ' 23:59:59';
+                break;
+            case 'mouth':
+                $dataI = date('Y-' . $m . '-01 00:00:00');
+                $dataF = date('Y-' . $m . '-31 23:59:59');
+                break;
         }
-       // echo $dataI.' | '.$dataF;exit;
+        // echo $dataI.' | '.$dataF;exit;
 
 
     }
 
-    public function ListRequestsOfDay(Request $request){
-        $dataI= date('Y-m-d 00:00:00');
-        $dataF= date('Y-m-d 23:59:59');
+    public function ListRequestsOfDay(Request $request)
+    {
+        $dataI = date('Y-m-d 00:00:00');
+        $dataF = date('Y-m-d 23:59:59');
 
 
         $requestDay = Requests::selectRaw("id_request,request_date, request_status, is_dinner, emp.employee_sector, emp.employee_code, emp.employee_name, tp.type_description,sec.sector_description")
-                                ->leftJoin('employees as emp', 'requests.id_employee', '=', 'emp.id_employee' )
-                                ->leftJoin('sectors as sec', 'requests.id_sector', '=', 'sec.id_sector' )
-                                ->leftJoin('types as tp', 'requests.id_type', '=', 'tp.id_type')
-                                ->whereRaw(
-                                                "(request_date BETWEEN '{$dataI}' AND '{$dataF}')"
-                                          )
-                                ->orderByRaw('request_status asc')
-                                ->get()->toArray();
+            ->leftJoin('employees as emp', 'requests.id_employee', '=', 'emp.id_employee')
+            ->leftJoin('sectors as sec', 'requests.id_sector', '=', 'sec.id_sector')
+            ->leftJoin('types as tp', 'requests.id_type', '=', 'tp.id_type')
+            ->whereRaw(
+                "(request_date BETWEEN '{$dataI}' AND '{$dataF}')"
+            )
+            ->orderByRaw('request_status asc')
+            ->get()->toArray();
 
         $table = [
             "draw" => $request->input('draw'),
             "recordsTotal" => count($requestDay),
             "recordsFiltered" => count($requestDay),
             'data' => $requestDay,
-            ];
-            
-            return $table;
+        ];
 
+        return $table;
     }
 
-    public function RequestStatusDelete(Request $request, $id_request){
+    public function RequestStatusDelete(Request $request, $id_request)
+    {
         $request = Requests::find($id_request);
 
 
-        try{
+        try {
             $request->update(['request_status' => '3']);
-            
-        }
-        catch(Exception $e){
+        } catch (Exception $e) {
             return false;
         }
 
-            return view("backend.requests.index");
+        return view("backend.requests.index");
     }
 
-    public function RequestStatusApprove(Request $request, $id_request){
+    public function RequestStatusApprove(Request $request, $id_request)
+    {
         $request = Requests::find($id_request);
 
 
-        try{
+        try {
 
             $request->update(['request_status' => '2']);
-            
-        }
-        catch(Exception $e){
+        } catch (Exception $e) {
             return false;
         }
 
-            return view("backend.requests.index");
+        return view("backend.requests.index");
     }
 
-    public function employeeReports(){
+    public function employeeReports()
+    {
 
         return view("backend.requests.employeeMonth");
-
     }
 
-    public function monthReports(){
+    public function monthReports()
+    {
 
         return view("backend.requests.Month");
-
     }
-    public function cancelForm(){
+    public function cancelForm()
+    {
 
         return view("frontend.cancel_request");
-
     }
-    
-    public function extract(){
+
+    public function extract()
+    {
 
         return view("frontend.extractRequest");
-
     }
 
     public function cancelRequest(Request $request)
     {
         $input = $request->all();
-        
+
         $employee = Employees::where('employee_code', $input['request_code'])->first();
 
-        ( isset($employee->id_employee))? $Request = Requests::where('id_employee', $employee->id_employee)->where('request_status', 1)->first() : '' ;
-        if(isset($Request->request_status) && $Request->request_status === 1){
-            try
-            {
+        (isset($employee->id_employee)) ? $Request = Requests::where('id_employee', $employee->id_employee)->where('request_status', 1)->first() : '';
+        if (isset($Request->request_status) && $Request->request_status === 1) {
+            try {
                 $Request->delete();
-            }
-            catch(Exception $e)
-            {
+            } catch (Exception $e) {
                 return false;
             }
-        }else{
-           (isset($employee->employee_name))? $error ='Não existem solicitação em aberto para '.$employee->employee_name.' que possam ser canceladas': $error ='Matricula inválida';
-           return redirect('/')->with('error', $error);
+        } else {
+            (isset($employee->employee_name)) ? $error = 'Não existem solicitação em aberto para ' . $employee->employee_name . ' que possam ser canceladas' : $error = 'Matricula inválida';
+            return redirect('/')->with('error', $error);
         }
-        return redirect('/')->with('success', 'Solicitação de '.$employee->employee_name.' cancelada com sucesso');
+        return redirect('/')->with('success', 'Solicitação de ' . $employee->employee_name . ' cancelada com sucesso');
     }
-    
-
-
 }

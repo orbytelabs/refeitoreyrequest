@@ -107,7 +107,7 @@ Usuarios
                   { data: null, render: function(data, idx, tp){
                     return '<div  class="action-btn" style="float: right; font-size: 22px;">'
                               +'<a href="javascript:void(0)" onclick="openModalDeleteUser('+data.id+')" class="text-danger delete ms-2">'
-                                +'<i class="fa fa-ban"></i>'
+                                +'<i class="fa fa-trash"></i>'
                               +'</a>'
                             +'</div>';
                   }},
@@ -140,7 +140,7 @@ Usuarios
             setTimeout(() => {
                 listUsers();
             }, 500);
-           
+
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro

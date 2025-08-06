@@ -2,7 +2,7 @@
 @push('css')
 @endpush
 @section('title')
-Lista de Funcionarios
+Lista de Clientes
 @endsection
 @section('content')
 <div class="main-content">
@@ -12,7 +12,7 @@ Lista de Funcionarios
                                 <div class="card">
                                     <div class="card-header">
                                         <div class="overview-wrap">
-                                            <h5 class="title-5">Lista de Funcionarios</h5>
+                                            <h5 class="title-5">Lista de Clientes</h5>
                                                 <button type="button"  class="au-btn au-btn-icon au-btn--blue" onclick="openModalCreate()">
                                                 <i class="zmdi zmdi-plus"></i>Cadastrar</button>
                                         </div>
@@ -20,16 +20,16 @@ Lista de Funcionarios
                                         <div class="col-lg-12">
                                             <div class="card-body">
                                                 <div class="card-title">
-                                                    <h3 class="text-center title-2">Funcionarios</h3>
+                                                    <h3 class="text-center title-2">Clientes</h3>
                                                 </div>
                                                 <hr>
                                                 <table id="list-employees" class="table">
                                                     <thead class="thead-dark">
                                                         <tr>
-                                                        <th scope="col">Matricula</th>
+                                                        <th scope="col">ID</th>
                                                         <th scope="col">Nome</th>
-                                                        <th scope="col">Setor</th>
-                                                        <th scope="col">Medico</th>
+                                                        <th scope="col">Email</th>
+                                                        <th scope="col">Telefone</th>
                                                         <th scope="col">Status</th>
                                                         <th scope="col">Ações</th>
                                                         </tr>
@@ -40,9 +40,9 @@ Lista de Funcionarios
                                             </div>
                                         </div>
                               </div>
-                        
+
                         </div>
-                       
+
                     </div>
                 </div>
     </div>
@@ -287,11 +287,11 @@ Lista de Funcionarios
                 }},
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="editEmployee('+data.id_employee+')" class="text-primary edit">'
+                              +'<a href="javascript:void(0)" onclick="editEmployee('+data.id_employee+')" class="text-primary edit" style="margin-right: 10px;">'
                                 +'<i class="fa fa-edit"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteEmployee('+data.id_employee+')" class="text-danger delete ms-2">'
-                                +'<i class="fa fa-ban"></i>'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteEmployee('+data.id_employee+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
+                                +'<i class="fa fa-trash"></i>'
                               +'</a>'
                             +'</div>';
                   }},
@@ -303,7 +303,7 @@ Lista de Funcionarios
             $('#modal-create-employee').modal('show');
         }
 
-        
+
         function openModalDeleteEmployee(id_employee){
           $("#modal-delete-employee").modal('show');
           $("#modal-delete-employee-id_employee").val(id_employee);
@@ -329,7 +329,7 @@ Lista de Funcionarios
             setTimeout(() => {
                 listEmployees();
             }, 500);
-           
+
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
@@ -346,7 +346,7 @@ Lista de Funcionarios
             }
           })
           .done(function(data){
-        
+
                 $("#model-employee_name").val(data.employee_name);
                 $("#model-employee_sector").val(data.employee_sector);
                 $("#model-employee_code").val(data.employee_code);
@@ -369,7 +369,7 @@ Lista de Funcionarios
             // chamar função de erro
             errormsg("Ocorreu um erro!!");
           });
-        
+
         }
 
         function updateEmployee(){
@@ -392,7 +392,7 @@ Lista de Funcionarios
             setTimeout(() => {
                 listEmployees();
             }, 500);
-           
+
           })
           .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
