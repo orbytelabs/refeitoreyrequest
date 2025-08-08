@@ -162,7 +162,7 @@
                               +'<a href="javascript:void(0)" onclick="ApproveRequest('+data.id+')" class="text-success edit" style="margin-right: 10px;">'
                                 +'<i class="fa fa-check"></i> '
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalTransferRequest('+data.id+')" class="text-primary delete ms-2" style="margin-right: 10px;">'
+                              +'<a href="/orders/edit/'+data.id+'" class="text-primary delete ms-2" style="margin-right: 10px;">'
                                 +'<i class="fas fa-edit"></i> '
                               +'</a>'
                               +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
@@ -172,7 +172,7 @@
                             +'</div>';
                     }else{
                       return '<div  class="action-btn" style="font-size: 22px;">'
-                                +'<a href="orders/'+data.id+'" class="text-primary" style="margin-right: 10px;">'
+                                +'<a href="/orders/'+data.id+'" class="text-primary" style="margin-right: 10px;">'
                                     +'<i class="fa fa-eye"></i> '
                                 +'</a>'
                               +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
@@ -189,11 +189,6 @@
         function openModalDeleteRequest(id_request){
           $("#modal-delete-request").modal('show');
           $("#modal-delete-request-id_request").val(id_request);
-        }
-
-        function openModalTransferRequest(id_request){
-          $("#modal-transfer-request").modal('show');
-          $("#id_request").val(id_request);
         }
 
         function deleteRequest(){

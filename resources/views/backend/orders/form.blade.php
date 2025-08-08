@@ -8,7 +8,7 @@
         {{ request()->routeIs('orders.create') ? 'Novo Pedido' : 'Editar Pedido #' . $order->id }}
     </h3>
 
-        @if (request()->routeIs('orders.create')) <form method="POST" action="{{ route('orders.store') }}" id="order-form"> @else <form method="POST" action="{{ route('orders.update', $order->id) }}" id="order-form"> @endif
+        @if (request()->routeIs('orders.create')) <form method="POST" action="{{ route('orders.store') }}" id="order-form"> @else <form method="POST" action="{{ route('orders.update', $order->id) }}" id="order-form"> @method("PUT") @endif
         @csrf
 
         <div class="card mb-4">
@@ -48,9 +48,41 @@
                         </tr>
                     </thead>
                     <tbody id="items-body">
+                        @if (!empty($order) && $order->orderItems && $order->orderItems->count())
+                            @foreach ($order->orderItems as $idx => $item)
+                                <tr class="text-center" data-index="{{ $idx }}">
+                                    <td class="align-middle text-center">{{ $idx + 1 }}</td>
+                                    <td>
+                                        <select name="items[{{ $idx }}][product_id]" class="form-control form-control-sm product-select" onchange="updatePrice(this)">
+                                            <option value="">Selecione...</option>
+                                            @foreach ($products as $p)
+                                                <option value="{{ $p->id }}" data-price="{{ $p->product_price }}" {{ (int) $item->product_id === (int) $p->id ? 'selected' : '' }}>
+                                                    {{ $p->product_name }}
+                                                </option>
+                                            @endforeach
+                                        </select>
+                                        <input type="hidden" name="items[{{ $idx }}][id]" value="{{ $item->id }}">
+                                    </td>
+                                    <td>
+                                        <input type="number" name="items[{{ $idx }}][quantity]" class="form-control form-control-sm text-center qty-input" value="{{ (int) ($item->quantity ?? 1) }}" min="1" onchange="recalculateTotal()">
+                                    </td>
+                                    <td>
+                                        <input type="text" name="items[{{ $idx }}][price]" class="form-control form-control-sm text-center price-input" value="{{ number_format((float) ($item->price ?? $item->unit_price ?? 0), 2, ',', '') }}" readonly>
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        <span class="line-total">R$ {{ number_format(((float) ($item->quantity ?? 0)) * ((float) ($item->price ?? $item->unit_price ?? 0)), 2, ',', '.') }}</span>
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        <button type="button" class="btn btn-sm btn-danger" onclick="removeRow(this)">&times;</button>
+                                    </td>
+                                </tr>
+                            @endforeach
+                        @endif
+                        @if (empty($order) || !$order->orderItems || $order->orderItems->count() === 0)
                         <tr class="text-center text-muted" id="empty-row">
                             <td colspan="6">Nenhum produto adicionado.</td>
                         </tr>
+                        @endif
                     </tbody>
                 </table>
             </div>
@@ -67,7 +99,7 @@
 </div>
 
 <script>
-let productIndex = 0;
+let productIndex = {{ (!empty($order) && $order->orderItems) ? $order->orderItems->count() : 0 }};
 const products = @json($products);
 
 function addProductRow(data = {}) {

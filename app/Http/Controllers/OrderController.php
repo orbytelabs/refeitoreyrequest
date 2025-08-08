@@ -46,12 +46,26 @@ class OrderController extends Controller
 
     public function edit(Order $order)
     {
-        return view('backend.orders.form', compact('order'));
+        $order->load(['client', 'orderItems.product']);
+        $clients = Client::all();
+        $products = Product::where('is_active', 1)->get();
+        return view('backend.orders.form', compact('order', 'clients', 'products'));
     }
 
     public function update(Request $request, Order $order)
     {
-        $order->update($request->all());
+        $dataOrder = $request->except(['items', '_token', '_method']);
+        $items = $request->input('items', []);
+        foreach ($items as &$item) {
+            if (isset($item['price'])) {
+                $item['price'] = (float) str_replace(',', '.', $item['price']);
+            }
+        }
+        unset($item);
+        $order->orderItems()->delete();
+        $order->orderItems()->createMany($items);
+
+        $order->update($dataOrder);
         return redirect()->route('orders.show', $order);
     }
 

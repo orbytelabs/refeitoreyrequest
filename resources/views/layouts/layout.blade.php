@@ -70,7 +70,7 @@
                                 <a class="js-arrow" href="#"><i class="fas fa-utensils"></i>Solicitações</a>
                                     <ul class="navbar-mobile-sub__list list-unstyled js-sub-list">
                                     <li>
-                                        <a href="{{route('refectory_request.requestsOfDay')}}">
+                                        <a href="{{route('orders.today')}}">
                                             <i class="fas fa-utensils"></i>Atender Solicitações</a>
                                     </li>
                                 </ul>
@@ -87,10 +87,7 @@
                                 <a href="{{route('types.index')}}">
                                     <i class="fas fa-coffee"></i>Produtos</a>
                             </li>
-                            <li>
-                                <a href="{{route('sectors.index')}}">
-                                    <i class="fas fa-flag"></i>Setores</a>
-                            </li>
+
                             <li class="has-sub">
                                 <a class="js-arrow" href="#">
                                     <i class="fas fa-copy"></i>Relatórios</a>
@@ -190,13 +187,6 @@
                                                    <h5 class="name">
                                                        <a href="#">{{$twoNames}}</a>
                                                    </h5>
-                                               </div>
-                                           </div>
-                                           <div class="account-dropdown__body">
-
-                                               <div class="account-dropdown__item">
-                                                   <a href="{{route('refectory_config.index')}}">
-                                                       <i class="zmdi zmdi-settings"></i>Configurações</a>
                                                </div>
                                            </div>
                                            <div class="account-dropdown__footer">
