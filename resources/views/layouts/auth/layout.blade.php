@@ -35,35 +35,33 @@
     </head>
 
     <body>
-   
+
         <div class="container-fluid">
         @yield('content')
         </div>
-        
+
         <!-- Jquery JS-->
-        <script src="vendor/jquery-3.2.1.min.js"></script>
+        <script src="{{ asset('vendor/jquery-3.2.1.min.js') }}"></script>
         <!-- Bootstrap JS-->
-        <script src="vendor/bootstrap-4.1/popper.min.js"></script>
-        <script src="vendor/bootstrap-4.1/bootstrap.min.js"></script>
+        <script src="{{ asset('vendor/bootstrap-4.1/popper.min.js') }}"></script>
+        <script src="{{ asset('vendor/bootstrap-4.1/bootstrap.min.js')}}"></script>
         <!-- Vendor JS       -->
-        <script src="vendor/slick/slick.min.js">
+        <script src="{{ asset('vendor/slick/slick.min.js')}}">
         </script>
-        <script src="vendor/wow/wow.min.js"></script>
-        <script src="vendor/animsition/animsition.min.js"></script>
-        <script src="vendor/bootstrap-progressbar/bootstrap-progressbar.min.js">
+        <script src="{{ asset('vendor/wow/wow.min.js')}}"></script>
+        <script src="{{ asset('vendor/animsition/animsition.min.js')}}"></script>
+        <script src="{{ asset('vendor/bootstrap-progressbar/bootstrap-progressbar.min.js')}}">
         </script>
-        <script src="vendor/counter-up/jquery.waypoints.min.js"></script>
-        <script src="vendor/counter-up/jquery.counterup.min.js">
-        </script>
-        <script src="vendor/circle-progress/circle-progress.min.js"></script>
-        <script src="vendor/perfect-scrollbar/perfect-scrollbar.js"></script>
-        <script src="vendor/chartjs/Chart.bundle.min.js"></script>
-        <script src="vendor/select2/select2.min.js">
-        </script>
+        <script src="{{ asset('vendor/counter-up/jquery.waypoints.min.js')}}"></script>
+        <script src="{{ asset('vendor/counter-up/jquery.counterup.min.js')}}"></script>
+        <script src="{{ asset('vendor/circle-progress/circle-progress.min.js')}}"></script>
+        <script src="{{ asset('vendor/perfect-scrollbar/perfect-scrollbar.js')}}"></script>
+        <script src="{{ asset('vendor/chartjs/Chart.bundle.min.js')}}"></script>
+        <script src="{{ asset('vendor/select2/select2.min.js')}}"></script>
 
         <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-toast-plugin/1.3.2/jquery.toast.min.js" integrity="sha512-zlWWyZq71UMApAjih4WkaRpikgY9Bz1oXIW5G0fED4vk14JjGlQ1UmkGM392jEULP8jbNMiwLWdM8Z87Hu88Fw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
         <!-- Main JS-->
-        <script src="js/main.js"></script>
+        <script src="{{ asset('js/main.js') }}"></script>
         @stack('scripts')
 
     </body>

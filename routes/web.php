@@ -33,6 +33,9 @@ Route::post('refectory_request/store',                                  [Request
 Route::post('refectory_request/cancelRequest',                          [RequestController::class, 'cancelRequest'])->name('refectory_request.cancelRequest');
 Route::post('refectory_reports/employeepdf',                            [ClientController::class, 'employeeReportsPDF'])->name('refectory_reports.employeeReportsPDF');
 
+Route::get('orders/createForClient/{client_name}',                           [OrderController::class, 'createForClient'])->name('orders.createForClient');
+Route::post('orders/storeForClient',                                      [OrderController::class, 'storeForClient'])->name('orders.storeForClient');
+
 Route::group(['middleware' => 'auth'], function () {
     Route::get('/home',                                                 [HomeController::class, 'index'])->name('home');
 

@@ -46,19 +46,13 @@ Solicitação
                                     <input type="text" id="name" name="name" placeholder="Nome e Sobrenome" class="form-control">
                                 </div>
                             </div>
-                                <button class="au-btn au-btn--block au-btn--green m-b-20" href="#" class="btn btn-secondary mb-1" onclick="openModalRequest()">Iniciar pedido</button>
-                            <div class="register-link">
-                                {{-- <div class="social-login-content">
-                                    <div class="social-button">
-                                        <a class="au-btn au-btn--block au-btn--blue m-b-20"  href="{{route('refectory_request.extract')}}">Ver Extrato</a>
-                                    </div>
-                                </div> --}}
-                                <br>
+                                <button class="au-btn au-btn--block au-btn--green m-b-20" href="/orders/createForClient" class="btn btn-secondary mb-1">Iniciar pedido</button>
+                            {{-- <div class="register-link">
                                 <p>
                                     Cancelar pedido?
                                     <a href="{{route('refectory_request.cancel_form')}}">clique aqui</a>
                                 </p>
-                            </div>
+                            </div> --}}
                         </div>
                     </div>
                 </div>
@@ -68,14 +62,22 @@ Solicitação
 @endsection
 
 @push('scripts')
-    <script>
+<script>
+    $('#name').focus();
+    $('#name').on('input', function() {
+        this.value = this.value.toUpperCase();
+    });
+    $('.au-btn').on('click', function(e) {
+        e.preventDefault();
+        var name = $('#name').val().trim();
+        if (name === '') {
+            alert('Por favor, preencha o campo Nome e Sobrenome.');
+            return;
+        }
+        var url = $(this).attr('href') + '/' + encodeURIComponent(name);
+        window.location.href = url;
+    });
 
 
-        $('#form-model-request').submit(function(){
-
-            $('#btn-submit').attr('disabled', 'disabled');
-        });
-
-
-    </script>
+</script>
 @endpush

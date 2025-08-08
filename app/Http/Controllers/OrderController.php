@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Order;
 use App\Models\Product;
 use App\Models\Client;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class OrderController extends Controller
@@ -120,5 +121,37 @@ class OrderController extends Controller
     {
         $order->load(['client', 'orderItems.product']);
         return view('backend.orders.show', compact('order'));
+    }
+
+    public function createForClient($client_name)
+    {
+        $client = Client::where('name', $client_name)->first();
+        if (!$client) {
+            return redirect()->route('home')->withErrors(['Nome incorreto ou cliente não encontrado.']);
+        }
+        $products = Product::where('is_active', 1)->get();
+        return view('frontend.order', compact('client', 'products'));
+    }
+
+    public function storeForClient(Request $request)
+    {
+        $client = Client::find($request->input('client_id'));
+        if (!$client) {
+            return redirect()->back()->withErrors(['Cliente não encontrado.']);
+        }
+        $orderData = $request->except(['items', '_token']);
+        $orderData['date'] = Carbon::now();
+        $order = Order::create($orderData);
+        $items = $request->input('items', []); // {"1" : quantidade}
+
+        foreach ($items as $key => $item) {
+            $order->orderItems()->create([
+                'product_id' => $key,
+                'quantity' => $item,
+                'price' => Product::find($key)->product_price,
+            ]);
+        }
+
+        return redirect()->route('home', $order)->with('success', 'Pedido criado com sucesso!');
     }
 }
