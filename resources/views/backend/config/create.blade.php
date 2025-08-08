@@ -18,7 +18,7 @@
                                             @csrf
                                             <div class="row form-group">
                                                     <div class="col-4">
-                                                        <label for="cc-payment" class="control-label mb-1"> Valor da refeição</label>
+                                                        <label for="cc-payment" class="control-label mb-1"> Valor do pedido</label>
                                                         <input type="text" id="config_value" name="config_value"  value="{{$config->config_value}}" placeholder=".col-6" class="form-control">
                                                     </div>
                                             </div>
@@ -42,7 +42,7 @@
                                                     <input type="time" id="config_end_dinner" name="config_end_dinner"  value="{{date('H:i', strtotime($config->config_end_dinner))}}" placeholder=".col-8" class="form-control">
                                                 </div>
                                             </div>
-                                           
+
                                         </form>
                                     </div>
                                     <div class="card-footer">
@@ -50,9 +50,9 @@
                                     </div>
                                 </div>
                             </div>
-                        
+
                         </div>
-                       
+
                     </div>
                 </div>
     </div>

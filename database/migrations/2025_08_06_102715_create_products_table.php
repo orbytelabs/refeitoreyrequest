@@ -14,7 +14,7 @@ return new class extends Migration
     public function up()
     {
         Schema::create('products', function (Blueprint $table) {
-            $table->increments('id_product');
+            $table->increments('id');
 
             $table->string('product_name', 100);
             $table->decimal('product_price', 15, 2);

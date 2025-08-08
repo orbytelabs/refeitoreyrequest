@@ -2,7 +2,7 @@
 @push('css')
 @endpush
 @section('title')
-  Pedidos do Dia
+  Pedidos @isset($today) {{ 'do Dia' }}@endisset
 @endsection
 @section('content')
   <!-- Column -->
@@ -11,24 +11,31 @@
     <div class="container-fluid">
       <div class="col-lg-12">
         <div class="card" >
-          <div class="card-header">Pedidos do dia</div>
+          <div class="card-header">
+            <div class="overview-wrap">
+                <h5 class="title-5">Pedidos @isset($today) {{ 'do dia' }}@endisset</h5>
+                <a href="{{ route('orders.create') }}"  class="au-btn au-btn-icon au-btn--blue">
+                    <i class="zmdi zmdi-plus"></i>Cadastrar
+                </a>
+            </div>
+          </div>
             <div class="card-body">
               <div class="card-title">
                   <h3 class="text-center title-2">Pedidos</h3>
               </div>
               <hr>
               <table id="list-request" class="table">
-                  <thead class="thead-dark">
+                  <thead class="thead-dark text-center">
                       <tr>
-                      <th scope="col">ID</th>
-                      <th scope="col">Cliente</th>
-                      <th scope="col">Qtd Produtos</th>
-                      <th scope="col">Valor</th>
-                      <th scope="col">Status</th>
-                      <th scope="col">Ações</th>
+                      <th scope="col text-center">ID</th>
+                      <th scope="col text-center">Cliente</th>
+                      <th scope="col text-center">Qtd Produtos</th>
+                      <th scope="col text-center">Valor</th>
+                      <th scope="col text-center">Status</th>
+                      <th scope="col text-center">Ações</th>
                       </tr>
                   </thead>
-                  <tbody>
+                  <tbody class="text-center">
                   </tbody>
               </table>
             </div>
@@ -109,6 +116,7 @@
           $('#list-request_wrapper').css('overflow', 'auto')
         })
         function listRequest(){
+            const requestUrl = @json(isset($today) ? route('orders.listToday') : route('orders.list'));
           $('#list-request').DataTable( {
               processing: true,
               //serverSide: true,
@@ -130,7 +138,7 @@
               },
 
               ajax: {
-                url: "{{route('orders.list')}}",
+                url: requestUrl,
                 dataSrc: 'data'
               },
               columns: [
@@ -150,20 +158,27 @@
                   { data: null, render: function(data, idx, tp){
 
                     if(data.status == 1){
-                    return '<div  class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="ApproveRequest('+data.id+')" class="text-success edit">'
+                    return '<div  class="action-btn" style="font-size: 22px;">'
+                              +'<a href="javascript:void(0)" onclick="ApproveRequest('+data.id+')" class="text-success edit" style="margin-right: 10px;">'
                                 +'<i class="fa fa-check"></i> '
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalTransferRequest('+data.id+')" class="text-primary delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalTransferRequest('+data.id+')" class="text-primary delete ms-2" style="margin-right: 10px;">'
                                 +'<i class="fas fa-edit"></i> '
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id+')" class="text-danger delete ms-2">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
                                 +'<i class="fa fa-trash"></i>'
                               +'</a>'
 
                             +'</div>';
                     }else{
-                      return null;
+                      return '<div  class="action-btn" style="font-size: 22px;">'
+                                +'<a href="orders/'+data.id+'" class="text-primary" style="margin-right: 10px;">'
+                                    +'<i class="fa fa-eye"></i> '
+                                +'</a>'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
+                                +'<i class="fa fa-trash"></i>'
+                              +'</a>'
+                            +'</div>';
                     }
                   }},
               ]
@@ -181,36 +196,12 @@
           $("#id_request").val(id_request);
         }
 
-        function findEmployee(){
-
-
-          $.ajax({
-            url : "{{route('refectory_employee.findEmployee')}}",
-            type : 'get',
-            data : {'_token': "{{csrf_token()}}", 'id_employee': $('#employee_code').val()},
-            beforeSend : function(){
-              // chamar loading.
-            }
-          })
-
-          .done(function(data){
-
-            $("#label-name").val(data.employee_name);
-            $("#id_employee").val(data.id_employee);
-          })
-          .fail(function(jqXHR, textStatus, msg){
-            // chamar função de erro
-            errormsg();
-          });
-        }
-
-
         function deleteRequest(){
 
           var id_request = $("#modal-delete-request-id_request").val();
           $.ajax({
-            url : "/refectory_request/request_status_delete/"+id_request,
-            type : 'put',
+            url : "/orders/"+id_request,
+            type : 'DELETE',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
               // chamar loading.
@@ -218,7 +209,7 @@
           })
           .done(function(msg){
               // chamar função de acerto.
-              successmsg("Refeição cancelada com sucesso!!!");
+              successmsg("Pedido cancelada com sucesso!!!");
 
               $('#list-request').DataTable().destroy()
               $("#modal-delete-request").modal('hide');
@@ -234,8 +225,8 @@
 
         function ApproveRequest(id_request){
           $.ajax({
-            url : "/refectory_request/request_status_approve/"+id_request,
-            type : 'put',
+            url : `orders/${id_request}/aprove`,
+            type : 'PUT',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
               // chamar loading.
@@ -243,7 +234,7 @@
           })
           .done(function(msg){
             $('#list-request').DataTable().destroy();
-            successmsg("Refeição entregue com sucesso!!!");
+            successmsg("Pedido entregue com sucesso!!!");
             setTimeout(() => {
               listRequest();
             }, 500);
@@ -273,11 +264,11 @@
                 listRequest();
             }, 500);
             // chamar função de acerto.
-            successmsg("Refeição trasnferida com sucesso!!!");
+            successmsg("Pedido trasnferida com sucesso!!!");
             })
             .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
-            errormsg("Não foi possivel transferir a refeição");
+            errormsg("Não foi possivel transferir a pedido");
             });
           }
     </script>

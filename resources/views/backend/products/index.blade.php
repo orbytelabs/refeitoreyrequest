@@ -222,7 +222,7 @@ Produtos
                 dataSrc: 'data'
               },
               columns: [
-                    { data: 'id_product'},
+                    { data: 'id'},
                     { data: 'product_image', render: function(data) {
                         if (data) {
                             return `<img class="rounded-circle" src="{{ asset('${data}') }}" style="width: 30px; height: 30px; object-fit: cover;">`;
@@ -238,13 +238,13 @@ Produtos
                     }},
                     { data: null, render: function(data, idx, tp){
                         return '<div  class="action-btn text-center">'
-                                +'<a href="javascript:void(0)"  onclick="editType('+data.id_product+')" class="text-primary edit" style="margin-right: 10px;">'
+                                +'<a href="javascript:void(0)"  onclick="editType('+data.id+')" class="text-primary edit" style="margin-right: 10px;">'
                                     +'<i class="fa fa-edit"></i>'
                                 +'</a>'
-                                +'<a href="/products/status/'+ data.id_product +'" class="text-warning delete ms-2" style="margin-right: 10px;">'
+                                +'<a href="/products/status/'+ data.id +'" class="text-warning delete ms-2" style="margin-right: 10px;">'
                                     +'<i class="fa fa-eye-slash"></i>'
                                 +'</a>'
-                                +'<a href="javascript:void(0)" onclick="openModalDeleteType('+data.id_product+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
+                                +'<a href="javascript:void(0)" onclick="openModalDeleteType('+data.id+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
                                     +'<i class="fa fa-trash"></i>'
                                 +'</a>'
                                 +'</div>';

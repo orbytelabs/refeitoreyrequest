@@ -19,7 +19,7 @@ Cancelar Solicitação
                                 <form class="form" method="post" action="{{ route('refectory_request.cancelRequest') }}" >
                                     @csrf
                                     <div class="form-group">
-                                        <label>Cancelar sua Refeição</label>
+                                        <label>Cancelar sua Pedido</label>
                                         <div class="input-group">
                                             <div class="input-group-addon">
                                                 <i class="fa fa-user"></i>

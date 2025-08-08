@@ -23,7 +23,7 @@ class RequestController extends Controller
     {
 
         // Pegar todos os produtos de refeições
-        $types = Types::all();
+        $types = [];
         $sectors = Sector::all();
         date_default_timezone_set('America/Sao_Paulo');
 
@@ -115,7 +115,7 @@ class RequestController extends Controller
             $request = Requests::create($Requests);
 
             return redirect('/')->with(array(
-                'success' => 'Refeição solicitada com sucesso',
+                'success' => 'Pedido solicitada com sucesso',
                 'id_request' => $request->id_request,
                 'data_request' => $request->created_at,
                 'data_day' => $request->request_date
@@ -123,7 +123,7 @@ class RequestController extends Controller
             ));
         } catch (Exception $e) {
             $code = $e->errorInfo[1];
-            $message = $code == 1062 ? 'Refeição já foi solicitada!' : $e->errorInfo[2];
+            $message = $code == 1062 ? 'Pedido já foi solicitada!' : $e->errorInfo[2];
 
 
 

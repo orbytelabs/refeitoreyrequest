@@ -218,7 +218,7 @@
           })
           .done(function(msg){
               // chamar função de acerto.
-              successmsg("Refeição cancelada com sucesso!!!");
+              successmsg("Pedido cancelado com sucesso!!!");
 
               $('#list-request').DataTable().destroy()
               $("#modal-delete-request").modal('hide');
@@ -243,7 +243,7 @@
           })
           .done(function(msg){
             $('#list-request').DataTable().destroy();
-            successmsg("Refeição entregue com sucesso!!!");
+            successmsg("Pedido entregue com sucesso!!!");
             setTimeout(() => {
               listRequest();
             }, 500);
@@ -273,11 +273,11 @@
                 listRequest();
             }, 500);
             // chamar função de acerto.
-            successmsg("Refeição trasnferida com sucesso!!!");
+            successmsg("Pedido trasnferida com sucesso!!!");
             })
             .fail(function(jqXHR, textStatus, msg){
             // chamar função de erro
-            errormsg("Não foi possivel transferir a refeição");
+            errormsg("Não foi possivel transferir a pedido");
             });
           }
     </script>

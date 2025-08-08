@@ -21,10 +21,10 @@ Auth::routes(["verify" => true]);
 Route::get("/",                                                                                 ["as" => "refectory_request.index",   "uses" => "RequestController@index"]);
 Route::get("/cancel",                                                                           ["as" => "refectory_request.cancel_form",   "uses" => "RequestController@cancelForm"]);
 Route::get("/extract",                                                                          ["as" => "refectory_request.extract",   "uses" => "RequestController@extract"]);
-Route::get("refectory_employee/showModel/{request_code}",                                       ["as" => "refectory_employee.showModel", "uses" => "EmployeeController@showModel"]);
+Route::get("refectory_employee/showModel/{request_code}",                                       ["as" => "refectory_employee.showModel", "uses" => "ClientController@showModel"]);
 Route::post("refectory_request/store",                                                          ["as" => "refectory_request.store",   "uses" => "RequestController@store"]);
 Route::post("refectory_request/cancelRequest",                                                  ["as" => "refectory_request.cancelRequest",   "uses" => "RequestController@cancelRequest"]);
-Route::post("refectory_reports/employeepdf",                                                    ["as" => "refectory_reports.employeeReportsPDF", "uses" =>  "EmployeeController@employeeReportsPDF"]);
+Route::post("refectory_reports/employeepdf",                                                    ["as" => "refectory_reports.employeeReportsPDF", "uses" =>  "ClientController@employeeReportsPDF"]);
 
 Route::group(["middleware" => "auth"], function () {
 
@@ -41,15 +41,15 @@ Route::group(["middleware" => "auth"], function () {
     });
 
     // Funcionarios
-    Route::group(["prefix" => "refectory_employee"], function () {
-        Route::get("/",                                                               ["as" => "refectory_employee.index", "uses" => "EmployeeController@index"]);
-        Route::get("/list",                                                           ["as" => "refectory_employee.list", "uses" => "EmployeeController@list"]);
-        Route::post("/store",                                                         ["as" => "refectory_employee.store", "uses" => "EmployeeController@store"]);
-        Route::delete("/employee_delete/{id_employee}",                               ["as" => "refectory_employee.delete_employee", "uses" => "EmployeeController@destroy"]);
-        Route::get("/employee_edit/{id_employee}",                                    ["as" => "refectory_employee.edit_employee", "uses" => "EmployeeController@edit"]);
-        Route::match(["put", "patch"], "/employee_edit_update/{id_employee}",          ["as" => "refectory_employee.edit_update_employee", "uses" => "EmployeeController@update"]);
-        Route::get("/employee",                                                       ["as" => "refectory_employee.findEmployee", "uses" => "EmployeeController@findEmployee"]);
-        Route::get("/getEmployees",                                                   ["as" => "refectory_employee.getEmployees", "uses" => "EmployeeController@getEmployees"]);
+    Route::group(["prefix" => "clients"], function () {
+        Route::get("/",                                                               ["as" => "clients.index", "uses" => "ClientController@index"]);
+        Route::get("/list",                                                           ["as" => "clients.list", "uses" => "ClientController@list"]);
+        Route::post("/store",                                                         ["as" => "clients.store", "uses" => "ClientController@store"]);
+        Route::delete("{client}",                               ["as" => "clients.delete_client", "uses" => "ClientController@destroy"]);
+        Route::get("{client}",                                    ["as" => "clients.edit_client", "uses" => "ClientController@edit"]);
+        Route::match(["put", "patch"], "{client}",          ["as" => "clients.edit_update_client", "uses" => "ClientController@update"]);
+        Route::get("/client",                                                       ["as" => "clients.findClient", "uses" => "ClientController@findClient"]);
+        Route::get("/getClients",                                                   ["as" => "clients.getClients", "uses" => "ClientController@getClients"]);
     });
     // Solicitação de refeições
     Route::group(["prefix" => "refectory_request"], function () {
@@ -65,8 +65,17 @@ Route::group(["middleware" => "auth"], function () {
 
     // Pedidos
     Route::group(["prefix" => "orders"], function () {
-        Route::get("/",                                                               ["as" => "orders.index", "uses" => "OrderController@index"]);
-        Route::get("/list",                                                           ["as" => "orders.list", "uses" => "OrderController@list"]);
+        Route::get("/",                                                                 ["as" => "orders.index", "uses" => "OrderController@index"]);
+        Route::get("/today",                                                            ["as" => "orders.today", "uses" => "OrderController@today"]);
+        Route::get("/list",                                                             ["as" => "orders.list", "uses" => "OrderController@list"]);
+        Route::get("/listToday",                                                        ["as" => "orders.listToday", "uses" => "OrderController@listToday"]);
+        Route::get("/create",                                                           ["as" => "orders.create", "uses" => "OrderController@create"]);
+        Route::post("/store",                                                           ["as" => "orders.store", "uses" => "OrderController@store"]);
+        Route::get("/edit/{order}",                                                     ["as" => "orders.edit", "uses" => "OrderController@edit"]);
+        Route::match(["put", "patch"], "/update/{order}",                               ["as" => "orders.update", "uses" => "OrderController@update"]);
+        Route::delete("{order}",                                                        ["as" => "orders.delete", "uses" => "OrderController@destroy"]);
+        Route::put("{order}/aprove",                                                    ["as" => "orders.approve", "uses" => "OrderController@approve"]);
+        Route::get("{order}",                                                           ["as" => "orders.show", "uses" => "OrderController@show"]);
     });
 
     // Produtos
@@ -102,8 +111,8 @@ Route::group(["middleware" => "auth"], function () {
         Route::get("/",                                                                ["as" => "refectory_reports.index", "uses" =>  "ConfigController@index"]);
         Route::get("/employeeReports",                                                 ["as" => "refectory_reports.employeeReports", "uses" =>  "RequestController@employeeReports"]);
         Route::get("/monthReports",                                                    ["as" => "refectory_reports.monthReports", "uses" =>  "RequestController@monthReports"]);
-        Route::post("/momthpdf",                                                       ["as" => "refectory_reports.monthReportsPDF", "uses" =>  "EmployeeController@monthReportsPDF"]);
-        Route::get("/requestsToDay",                                                   ["as" => "refectory_reports.requestsToDay", "uses" =>  "EmployeeController@requestsToDay"]);
+        Route::post("/momthpdf",                                                       ["as" => "refectory_reports.monthReportsPDF", "uses" =>  "ClientController@monthReportsPDF"]);
+        Route::get("/requestsToDay",                                                   ["as" => "refectory_reports.requestsToDay", "uses" =>  "ClientController@requestsToDay"]);
         Route::post("/store",                                                          ["as" => "refectory_reports.store",   "uses" => "ConfigController@store"]);
     });
 });

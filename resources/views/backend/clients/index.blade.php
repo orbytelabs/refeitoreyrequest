@@ -56,7 +56,7 @@ Lista de Clientes
     <div class="modal-dialog">
         <div class="modal-content">
             <div class="modal-header modal-colored-header bg-info text-white">
-                <h4 class="modal-title" id="info-header-modalLabel">Cadastrar Funcionario
+                <h4 class="modal-title" id="info-header-modalLabel">Cadastrar Cliente
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -65,29 +65,25 @@ Lista de Clientes
                     @csrf
                     <input type="hidden" id="id_status" name="id_status">
                     <div class="row">
-                        <div class="col-4">
-                            <label for="x_card_code" class="control-label mb-1">Matricula</label>
+                        <div class="col-12">
+                            <label for="x_card_code" class="control-label mb-1">Nome</label>
                             <div class="input-group">
-                                <input id="employee_code" name="employee_code" type="tel" class="form-control cc-cvc" value="">
+                                <input class="form-control" type="text" id="name" name="name">
                             </div>
                         </div>
-                        <div class="col-8">
+                        <div class="col-12">
                             <div class="form-group">
-                                <label for="cc-payment" class="control-label mb-1">Nome Completo</label>
-                                <input id="employee_name" name="employee_name" type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
+                                <label for="cc-payment" class="control-label mb-1">E-mail</label>
+                                <input id="email" name="email" type="email" class="form-control" aria-required="true" aria-invalid="false" value="">
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-6">
                             <div class="form-group">
-                                <label for="cc-exp" class="control-label mb-1">Setor</label>
-                                <input id="employee_sector" name="employee_sector" type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
+                                <label for="cc-exp" class="control-label mb-1">Telefone</label>
+                                <input id="phone" name="phone" type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
                             </div>
-                        </div>
-                        <div class="form-group has-success">
-                            <label for="cc-name" class="control-label mb-1">Email</label>
-                            <input id="employee_email" name="employee_email" type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
                         </div>
                     </div>
                     <div class="row">
@@ -95,22 +91,13 @@ Lista de Clientes
                             <label for="cc-number"  class="control-label mb-1">Status</label>
                             <div class="form-group">
                                 <label class="switch switch-default switch-success mr-2">
-                                    <input type="checkbox" name="employee_status" id="employee_status" value="1" class="switch-input" checked="true">
+                                    <input type="checkbox" name="status" id="status" value="1" class="switch-input" checked="true">
                                     <span class="switch-label"></span>
                                     <span class="switch-handle"></span>
                                 </label>
                             </div>
                         </div>
-                        <div class="col-sm-6">
-                            <label for="cc-number"  class="control-label mb-1">Médico?</label>
-                            <div class="form-group">
-                            <label class="switch switch-default switch-success mr-2">
-                                <input type="checkbox" name="is_doctor" id="is_doctor" value="1" class="switch-input"  >
-                                <span class="switch-label"></span>
-                                <span class="switch-handle"></span>
-                            </label>
-                            </div>
-                        </div>
+
                     </div>
                 </div>
             <div class="modal-footer">
@@ -133,9 +120,9 @@ Lista de Clientes
     aria-labelledby="info-header-modalLabel" aria-hidden="true">
     <div class="modal-dialog">
         <div class="modal-content">
-            <input type="hidden" id="modal-edit-employee-id_employee">
+            <input type="hidden" id="modal-edit-id">
             <div class="modal-header modal-colored-header bg-info text-white">
-                <h4 class="modal-title" id="info-header-modalLabel">Editar Funcionario
+                <h4 class="modal-title" id="info-header-modalLabel">Editar Cliente
                 </h4>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
@@ -143,29 +130,25 @@ Lista de Clientes
                  <form id="form-modal-edit-employee" method="POST"  novalidate="novalidate">
                     @csrf
                     <div class="row">
-                        <div class="col-4">
-                            <label for="x_card_code" class="control-label mb-1">Matricula</label>
+                        <div class="col-12">
+                            <label for="x_card_code" class="control-label mb-1">Nome</label>
                             <div class="input-group">
-                                <input id="model-employee_code" name="employee_code"  type="tel" class="form-control cc-cvc" value="">
+                                <input id="model-name" name="name"  type="text" class="form-control cc-cvc" value="">
                             </div>
                         </div>
-                        <div class="col-8">
+                        <div class="col-12">
                             <div class="form-group">
-                                <label for="cc-payment" class="control-label mb-1">Nome Completo</label>
-                                <input id="model-employee_name" name="employee_name"  type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
+                                <label for="cc-payment" class="control-label mb-1">E-mail</label>
+                                <input id="model-email" name="email"  type="email" class="form-control" aria-required="true" aria-invalid="false" value="">
                             </div>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-6">
                             <div class="form-group">
-                                <label for="cc-exp" class="control-label mb-1">Setor</label>
-                                <input id="model-employee_sector" name="employee_sector"  type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
+                                <label for="cc-exp" class="control-label mb-1">Telefone</label>
+                                <input id="model-phone" name="phone"  type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
                             </div>
-                        </div>
-                        <div class="form-group has-success">
-                            <label for="cc-name" class="control-label mb-1">Email</label>
-                            <input id="model-employee_email" name="employee_email"  type="text" class="form-control" aria-required="true" aria-invalid="false" value="">
                         </div>
                     </div>
                     <div class="row">
@@ -173,22 +156,13 @@ Lista de Clientes
                             <label for="cc-number" class="control-label mb-1">Status</label>
                             <div class="form-group">
                             <label class="switch switch-default switch-success mr-2">
-                                <input type="checkbox" id="model-employee_status" name="employee_status"   class="switch-input" value="1" checked="true">
+                                <input type="checkbox" id="model-status" name="status" class="switch-input" value="1" checked="true">
                                 <span class="switch-label"></span>
                                 <span class="switch-handle"></span>
                             </label>
                             </div>
                         </div>
-                        <div class="col-sm-6">
-                            <label for="cc-number"  class="control-label mb-1">Médico?</label>
-                            <div class="form-group">
-                            <label class="switch switch-default switch-success mr-2">
-                                <input type="checkbox" name="is_doctor" id="model-is_doctor" value="1" class="switch-input">
-                                <span class="switch-label"></span>
-                                <span class="switch-handle"></span>
-                            </label>
-                            </div>
-                        </div>
+
                     </div>
             </div>
             <div class="modal-footer">
@@ -264,21 +238,15 @@ Lista de Clientes
                     },
               },
               ajax: {
-                url: "{{route('refectory_employee.list')}}",
+                url: "{{route('clients.list')}}",
                 dataSrc: 'data'
               },
               columns: [
-                  { data: 'employee_code' },
-                  { data: 'employee_name' },
-                  { data: 'employee_sector' },
-                  { data: 'is_doctor', render: function(data){
-                    if(data == 1){
-                        return "SIM";
-                    }else{
-                        return "NÃO";
-                    }
-                }},
-                  { data: 'employee_status', render: function(data){
+                  { data: 'id' },
+                  { data: 'name' },
+                  { data: 'email' },
+                  { data: 'phone' },
+                  { data: 'status', render: function(data){
                     if(data == 1){
                         return "Ativo";
                     }else{
@@ -287,10 +255,10 @@ Lista de Clientes
                 }},
                   { data: null, render: function(data, idx, tp){
                     return '<div class="action-btn" style="float: right; font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="editEmployee('+data.id_employee+')" class="text-primary edit" style="margin-right: 10px;">'
+                              +'<a href="javascript:void(0)" onclick="editEmployee('+data.id+')" class="text-primary edit" style="margin-right: 10px;">'
                                 +'<i class="fa fa-edit"></i>'
                               +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteEmployee('+data.id_employee+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
+                              +'<a href="javascript:void(0)" onclick="openModalDeleteEmployee('+data.id+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
                                 +'<i class="fa fa-trash"></i>'
                               +'</a>'
                             +'</div>';
@@ -313,7 +281,7 @@ Lista de Clientes
 
           var id_employee = $("#modal-delete-employee-id_employee").val();
           $.ajax({
-            url : "/refectory_employee/employee_delete/"+id_employee,
+            url : "/clients/"+id_employee,
             type : 'delete',
             data : {'_token': "{{csrf_token()}}"},
             beforeSend : function(){
@@ -339,30 +307,24 @@ Lista de Clientes
 
         function editEmployee(id_employee){
           $.ajax({
-            url : "/refectory_employee/employee_edit/"+id_employee,
+            url : "/clients/"+id_employee,
             type : 'get',
             beforeSend : function(){
               // chamar loading.
             }
           })
           .done(function(data){
+                console.log(data);
+                $("#modal-edit-id").val(data.id);
+                $("#model-name").val(data.name);
+                $("#model-email").val(data.email);
+                $("#model-phone").val(data.phone);
+                if(data.status == 1){
+                    $("#model-status").attr('checked', 'checked');
+                }else{
+                    $("#model-status").removeAttr('checked')
+                }
 
-                $("#model-employee_name").val(data.employee_name);
-                $("#model-employee_sector").val(data.employee_sector);
-                $("#model-employee_code").val(data.employee_code);
-                $("#modal-edit-employee-id_employee").val(data.id_employee);
-                $("#model-employee_email").val(data.employee_email);
-                $("#model-employee_number").val(data.employee_number);
-                if(data.employee_status == 1){
-                    $("#model-employee_status").attr('checked', 'checked');
-                }else{
-                    $("#model-employee_status").removeAttr('checked')
-                }
-                if(data.is_doctor == 1){
-                    $("#model-is_doctor").attr('checked', 'checked');
-                }else{
-                    $("#model-is_doctor").removeAttr('checked')
-                }
                 $("#modal-edit-employee").modal('show');
           })
           .fail(function(jqXHR, textStatus, msg){
@@ -374,10 +336,10 @@ Lista de Clientes
 
         function updateEmployee(){
 
-          var id_employee = $("#modal-edit-employee-id_employee").val();
+          var id_employee = $("#modal-edit-id").val();
             console.log(id_employee);
           $.ajax({
-            url : "/refectory_employee/employee_edit_update/"+id_employee,
+            url : "/clients/"+id_employee,
             type : 'put',
             data :$("#form-modal-edit-employee").serialize(),
             beforeSend : function(){
@@ -402,7 +364,7 @@ Lista de Clientes
 
         function createEmployee(){
             $.ajax({
-            url : "/refectory_employee/store",
+            url : "/clients/store",
             type : 'post',
             data : $("#form-modal-create-employee").serialize(),
             beforeSend : function(){

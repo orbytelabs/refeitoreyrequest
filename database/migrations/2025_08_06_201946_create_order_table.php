@@ -15,7 +15,8 @@ return new class extends Migration
     {
         Schema::create('order', function (Blueprint $table) {
             $table->increments('id');
-            $table->unsignedInteger('user_id');
+            $table->unsignedInteger('client_id');
+            $table->date('date');
             $table->integer('status')->default(1);
             $table->timestamps();
         });
