@@ -117,6 +117,20 @@ class OrderController extends Controller
         return response()->json(['message' => 'Pedido aprovado com sucesso!'], 200);
     }
 
+    /**
+     * Approve an order.
+     *
+     * @param  \App\Models\order  $order
+     * @return \Illuminate\Http\JsonResponse
+     */
+
+    public function approveGet(Order $order)
+    {
+        $order->status = 2; // Assuming 2 is the status for approved orders
+        $order->save();
+        return redirect()->route('orders.index')->with(['success' => 'Pedido aprovado com sucesso!'], 200);
+    }
+
     public function show(Order $order)
     {
         $order->load(['client', 'orderItems.product']);
@@ -152,6 +166,6 @@ class OrderController extends Controller
             ]);
         }
 
-        return redirect()->route('home', $order)->with('success', 'Pedido criado com sucesso!');
+        return redirect()->route('index')->with('success', 'Pedido criado com sucesso!');
     }
 }

@@ -8,6 +8,7 @@ use App\Http\Controllers\OrderController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SectorController;
 use App\Http\Controllers\ConfigController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -25,7 +26,7 @@ use Illuminate\Support\Facades\Route;
 
 Auth::routes(["verify" => true]);
 
-Route::get('/',                                                         [RequestController::class, 'index'])->name('refectory_request.index');
+Route::get('/',                                                         [RequestController::class, 'index'])->name('index');
 Route::get('/cancel',                                                   [RequestController::class, 'cancelForm'])->name('refectory_request.cancel_form');
 Route::get('/extract',                                                  [RequestController::class, 'extract'])->name('refectory_request.extract');
 Route::get('refectory_employee/showModel/{request_code}',               [ClientController::class, 'showModel'])->name('refectory_employee.showModel');
@@ -48,10 +49,11 @@ Route::group(['middleware' => 'auth'], function () {
         Route::match(['put', 'patch'], '/users_edit_update/{id}',        [UserController::class, 'update'])->name('users.edit_update_user');
     });
 
-    // Funcionarios
+    // Clientes
     Route::group(['prefix' => 'clients'], function () {
         Route::get('/',                                                   [ClientController::class, 'index'])->name('clients.index');
         Route::get('/list',                                               [ClientController::class, 'list'])->name('clients.list');
+        Route::get('/all',                                                [ClientController::class, 'all'])->name('clients.all');
         Route::post('/store',                                             [ClientController::class, 'store'])->name('clients.store');
         Route::delete('{client}',                                         [ClientController::class, 'destroy'])->name('clients.delete_client');
         Route::get('{client}',                                            [ClientController::class, 'edit'])->name('clients.edit_client');
@@ -72,6 +74,7 @@ Route::group(['middleware' => 'auth'], function () {
         Route::match(['put', 'patch'], '/update/{order}',                 [OrderController::class, 'update'])->name('orders.update');
         Route::delete('{order}',                                          [OrderController::class, 'destroy'])->name('orders.delete');
         Route::put('{order}/aprove',                                      [OrderController::class, 'approve'])->name('orders.approve');
+        Route::get('{order}/aprove',                                      [OrderController::class, 'approveGet'])->name('orders.approve');
         Route::get('{order}',                                             [OrderController::class, 'show'])->name('orders.show');
     });
 
@@ -93,8 +96,10 @@ Route::group(['middleware' => 'auth'], function () {
     });
 
     // Relatórios
-    Route::group(['prefix' => 'refectory_reports'], function () {
+    Route::group(['prefix' => 'reports'], function () {
         Route::get('/',                                                   [ConfigController::class, 'index'])->name('refectory_reports.index');
+        Route::get('clients',                                             [ReportController::class, 'formClients'])->name('reports.clients');
+        Route::post('clients/do',                                          [ReportController::class, 'clientsDo'])->name('reports.clients.do');
         Route::get('/employeeReports',                                    [RequestController::class, 'employeeReports'])->name('refectory_reports.employeeReports');
         Route::get('/monthReports',                                       [RequestController::class, 'monthReports'])->name('refectory_reports.monthReports');
         Route::post('/momthpdf',                                          [ClientController::class, 'monthReportsPDF'])->name('refectory_reports.monthReportsPDF');

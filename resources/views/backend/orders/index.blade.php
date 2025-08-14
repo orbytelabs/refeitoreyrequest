@@ -156,22 +156,7 @@
                     }
                   }},
                   { data: null, render: function(data, idx, tp){
-
-                    if(data.status == 1){
                     return '<div  class="action-btn" style="font-size: 22px;">'
-                              +'<a href="javascript:void(0)" onclick="ApproveRequest('+data.id+')" class="text-success edit" style="margin-right: 10px;">'
-                                +'<i class="fa fa-check"></i> '
-                              +'</a>'
-                              +'<a href="/orders/edit/'+data.id+'" class="text-primary delete ms-2" style="margin-right: 10px;">'
-                                +'<i class="fas fa-edit"></i> '
-                              +'</a>'
-                              +'<a href="javascript:void(0)" onclick="openModalDeleteRequest('+data.id+')" class="text-danger delete ms-2" style="margin-right: 10px;">'
-                                +'<i class="fa fa-trash"></i>'
-                              +'</a>'
-
-                            +'</div>';
-                    }else{
-                      return '<div  class="action-btn" style="font-size: 22px;">'
                                 +'<a href="/orders/'+data.id+'" class="text-primary" style="margin-right: 10px;">'
                                     +'<i class="fa fa-eye"></i> '
                                 +'</a>'
@@ -179,7 +164,6 @@
                                 +'<i class="fa fa-trash"></i>'
                               +'</a>'
                             +'</div>';
-                    }
                   }},
               ]
           });

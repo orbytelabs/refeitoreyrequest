@@ -59,6 +59,11 @@ class ClientController extends Controller
         return $table;
     }
 
+    public function all()
+    {
+        return Client::all();
+    }
+
     /**
      * Show the form for editing the specified resource.
      *

@@ -69,7 +69,15 @@
                                         </form>
                                     </div>
                                     <div class="card-footer">
-                                        <a href="{{ route('orders.index') }}" type="button" class="btn btn-primary btn-sm">Voltar</a>
+                                        <div class="row">
+                                            <div class="col-12 d-flex justify-content-end">
+                                                <a href="{{ route('orders.index') }}" type="button" class="btn btn-danger btn-sm mr-2">Voltar</a>
+                                                @if ($order->status == 1)
+                                                    <a href="{{ route('orders.edit', $order->id) }}" type="button" class="btn btn-warning btn-sm mr-2">Editar</a>
+                                                    <a href="{{ route('orders.approve', $order->id) }}" type="button" class="btn btn-success btn-sm">Aprovar</a>
+                                                @endif
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
