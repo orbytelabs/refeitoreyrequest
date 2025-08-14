@@ -66,42 +66,30 @@
                 <nav class="navbar-mobile">
                     <div class="container-fluid">
                         <ul class="navbar-mobile__list list-unstyled">
+                            <li class="{{ (request()->route()->action['as'] == 'orders.today')? 'active' : '' }}">
+                                <a href="{{route('orders.today')}}">
+                                    <i class="fas fa-utensils"></i>Pedidos do Dia</a>
+                            </li>
+                            <li class="{{ (request()->route()->action['as'] == 'orders.index')? 'active' : '' }}">
+                                <a href="{{route('orders.index')}}">
+                                    <i class="fas fa-utensils"></i>Todos Pedidos</a>
+                            </li>
                             <li class="has-sub">
-                                <a class="js-arrow" href="#"><i class="fas fa-utensils"></i>Solicitações</a>
-                                    <ul class="navbar-mobile-sub__list list-unstyled js-sub-list">
-                                    <li>
-                                        <a href="{{route('orders.today')}}">
-                                            <i class="fas fa-utensils"></i>Atender Solicitações</a>
+                                <a class="js-arrow">
+                                <i class="far fa-check-square"></i>Relatórios</a>
+                                <ul class="list-unstyled navbar__sub-list js-sub-list">
+                                    <li class="{{ (request()->route()->action['as'] == 'reports.clients')? 'active' : '' }}">
+                                        <a href="{{route('reports.clients')}}">Pedidos por cliente</a>
                                     </li>
                                 </ul>
                             </li>
-                            <li>
+                            <li class="{{ (request()->route()->action['as'] == 'clients.index')? 'active' : '' }}">
                                 <a href="{{route('clients.index')}}">
-                                    <i class="fas  fa-users"></i>Funcionários</a>
+                                    <i class="fas  fa-users"></i>Clientes</a>
                             </li>
-                            <li>
-                                <a href="{{route('users.index')}}">
-                                    <i class="fas fa-user"></i>Usuarios</a>
-                            </li>
-                            <li>
+                            <li class="{{ (request()->route()->action['as'] == 'types.index')? 'active' : '' }}">
                                 <a href="{{route('types.index')}}">
                                     <i class="fas fa-coffee"></i>Produtos</a>
-                            </li>
-
-                            <li class="has-sub">
-                                <a class="js-arrow" href="#">
-                                    <i class="fas fa-copy"></i>Relatórios</a>
-                                <ul class="navbar-mobile-sub__list list-unstyled js-sub-list">
-                                    <li>
-                                        <a href="{{route('refectory_reports.monthReports')}}">Fechamento Mensal</a>
-                                    </li>
-                                    <li>
-                                        <a href="{{route('refectory_reports.requestsToDay')}}">Solicitações</a>
-                                    </li>
-                                    <li>
-                                        <a href="{{route('refectory_reports.employeeReports')}}">Solicitações por funcionario</a>
-                                    </li>
-                                </ul>
                             </li>
                         </ul>
                     </div>
@@ -130,14 +118,8 @@
                             <a class="js-arrow">
                             <i class="far fa-check-square"></i>Relatórios</a>
                             <ul class="list-unstyled navbar__sub-list js-sub-list">
-                                <li class="{{ (request()->route()->action['as'] == 'refectory_reports.monthReports')? 'active' : '' }}">
-                                    <a href="{{route('refectory_reports.monthReports')}}">Fechamento Mensal</a>
-                                </li>
-                                <li class="{{ (request()->route()->action['as'] == 'refectory_reports.requestsToDay')? 'active' : '' }}">
-                                    <a href="{{route('refectory_reports.requestsToDay')}}">Solicitações</a>
-                                </li>
-                                <li class="{{ (request()->route()->action['as'] == 'refectory_reports.employeeReports')? 'active' : '' }}">
-                                    <a href="{{route('refectory_reports.employeeReports')}}">Solicitações por funcionario</a>
+                                <li class="{{ (request()->route()->action['as'] == 'reports.clients')? 'active' : '' }}">
+                                    <a href="{{route('reports.clients')}}">Pedidos por cliente</a>
                                 </li>
                             </ul>
                         </li>

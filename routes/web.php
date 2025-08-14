@@ -27,13 +27,6 @@ use Illuminate\Support\Facades\Route;
 Auth::routes(["verify" => true]);
 
 Route::get('/',                                                         [RequestController::class, 'index'])->name('index');
-Route::get('/cancel',                                                   [RequestController::class, 'cancelForm'])->name('refectory_request.cancel_form');
-Route::get('/extract',                                                  [RequestController::class, 'extract'])->name('refectory_request.extract');
-Route::get('refectory_employee/showModel/{request_code}',               [ClientController::class, 'showModel'])->name('refectory_employee.showModel');
-Route::post('refectory_request/store',                                  [RequestController::class, 'store'])->name('refectory_request.store');
-Route::post('refectory_request/cancelRequest',                          [RequestController::class, 'cancelRequest'])->name('refectory_request.cancelRequest');
-Route::post('refectory_reports/employeepdf',                            [ClientController::class, 'employeeReportsPDF'])->name('refectory_reports.employeeReportsPDF');
-
 Route::get('orders/createForClient/{client_name}',                           [OrderController::class, 'createForClient'])->name('orders.createForClient');
 Route::post('orders/storeForClient',                                      [OrderController::class, 'storeForClient'])->name('orders.storeForClient');
 
@@ -97,13 +90,7 @@ Route::group(['middleware' => 'auth'], function () {
 
     // Relatórios
     Route::group(['prefix' => 'reports'], function () {
-        Route::get('/',                                                   [ConfigController::class, 'index'])->name('refectory_reports.index');
         Route::get('clients',                                             [ReportController::class, 'formClients'])->name('reports.clients');
         Route::post('clients/do',                                          [ReportController::class, 'clientsDo'])->name('reports.clients.do');
-        Route::get('/employeeReports',                                    [RequestController::class, 'employeeReports'])->name('refectory_reports.employeeReports');
-        Route::get('/monthReports',                                       [RequestController::class, 'monthReports'])->name('refectory_reports.monthReports');
-        Route::post('/momthpdf',                                          [ClientController::class, 'monthReportsPDF'])->name('refectory_reports.monthReportsPDF');
-        Route::get('/requestsToDay',                                      [ClientController::class, 'requestsToDay'])->name('refectory_reports.requestsToDay');
-        Route::post('/store',                                             [ConfigController::class, 'store'])->name('refectory_reports.store');
     });
 });

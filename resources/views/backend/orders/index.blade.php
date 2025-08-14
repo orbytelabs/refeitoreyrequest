@@ -24,20 +24,22 @@
                   <h3 class="text-center title-2">Pedidos</h3>
               </div>
               <hr>
-              <table id="list-request" class="table">
-                  <thead class="thead-dark text-center">
-                      <tr>
-                      <th scope="col text-center">ID</th>
-                      <th scope="col text-center">Cliente</th>
-                      <th scope="col text-center">Qtd Produtos</th>
-                      <th scope="col text-center">Valor</th>
-                      <th scope="col text-center">Status</th>
-                      <th scope="col text-center">Ações</th>
-                      </tr>
-                  </thead>
-                  <tbody class="text-center">
-                  </tbody>
-              </table>
+              <div class="table-responsive">
+                  <table id="list-request" class="table">
+                      <thead class="thead-dark text-center">
+                          <tr>
+                          <th scope="col text-center">ID</th>
+                          <th scope="col text-center">Cliente</th>
+                          <th scope="col text-center">Qtd Produtos</th>
+                          <th scope="col text-center">Valor</th>
+                          <th scope="col text-center">Status</th>
+                          <th scope="col text-center">Ações</th>
+                          </tr>
+                      </thead>
+                      <tbody class="text-center">
+                      </tbody>
+                  </table>
+              </div>
             </div>
         </div>
       </div>
@@ -120,7 +122,7 @@
           $('#list-request').DataTable( {
               processing: true,
               //serverSide: true,
-              autoWidth: true,
+            //   autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",

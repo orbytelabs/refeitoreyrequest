@@ -6,46 +6,45 @@ Lista de Clientes
 @endsection
 @section('content')
 <div class="main-content">
-                <div class="section__content section__content--p30">
-                    <div class="container-fluid">
-                        <div class="col-lg-12">
-                                <div class="card">
-                                    <div class="card-header">
-                                        <div class="overview-wrap">
-                                            <h5 class="title-5">Lista de Clientes</h5>
-                                                <button type="button"  class="au-btn au-btn-icon au-btn--blue" onclick="openModalCreate()">
-                                                <i class="zmdi zmdi-plus"></i>Cadastrar</button>
-                                        </div>
-                                    </div>
-                                        <div class="col-lg-12">
-                                            <div class="card-body">
-                                                <div class="card-title">
-                                                    <h3 class="text-center title-2">Clientes</h3>
-                                                </div>
-                                                <hr>
-                                                <table id="list-employees" class="table">
-                                                    <thead class="thead-dark">
-                                                        <tr>
-                                                        <th scope="col">ID</th>
-                                                        <th scope="col">Nome</th>
-                                                        <th scope="col">Email</th>
-                                                        <th scope="col">Telefone</th>
-                                                        <th scope="col">Status</th>
-                                                        <th scope="col">Ações</th>
-                                                        </tr>
-                                                    </thead>
-                                                    <tbody>
-                                                    </tbody>
-                                                </table>
-                                            </div>
-                                        </div>
-                              </div>
-
-                        </div>
-
-                    </div>
-                </div>
+  <div class="section__content section__content--p30">
+    <div class="container-fluid">
+      <div class="col-lg-12">
+        <div class="card" >
+          <div class="card-header">
+            <div class="overview-wrap">
+                <h5 class="title-5">Clientes</h5>
+                <button type="button"  class="au-btn au-btn-icon au-btn--blue" onclick="openModalCreate()">
+                    <i class="zmdi zmdi-plus"></i>Cadastrar
+                </button>
+            </div>
+          </div>
+            <div class="card-body">
+              <div class="card-title">
+                  <h3 class="text-center title-2">Clientes</h3>
+              </div>
+              <hr>
+              <div class="table-responsive">
+                  <table id="list-employees" class="table">
+                      <thead class="thead-dark">
+                          <tr>
+                          <th scope="col">ID</th>
+                          <th scope="col">Nome</th>
+                          <th scope="col">Email</th>
+                          <th scope="col">Telefone</th>
+                          <th scope="col">Status</th>
+                          <th scope="col">Ações</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                      </tbody>
+                  </table>
+              </div>
+            </div>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
 
 
 <!-- /.modal -->
@@ -221,7 +220,7 @@ Lista de Clientes
           $('#list-employees').DataTable( {
               processing: true,
               //serverSide: true,
-              autoWidth: true,
+            //   autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",

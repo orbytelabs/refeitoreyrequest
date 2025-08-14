@@ -10,29 +10,33 @@ Usuarios
   <div class="section__content section__content--p30">
     <div class="container-fluid">
       <div class="col-lg-12">
-        <div class="card">
+        <div class="card" >
           <div class="card-header">
-                <div class="overview-wrap">
-                    <h5 class="title-5">Configurações dos Usuarios</h5>
-                        <a href="{{route('register')}}" class="btn btn-primary">Cadastrar</a>
-                </div>
+            <div class="overview-wrap">
+                <h5 class="title-5">Clientes</h5>
+                <a href="{{ route('orders.create') }}"  class="au-btn au-btn-icon au-btn--blue">
+                    <i class="zmdi zmdi-plus"></i>Cadastrar
+                </a>
+            </div>
           </div>
             <div class="card-body">
               <div class="card-title">
-                  <h3 class="text-center title-2">Usuarios</h3>
+                  <h3 class="text-center title-2">Clientes</h3>
               </div>
               <hr>
-              <table id="list-users" class="table">
-                  <thead class="thead-dark">
-                      <tr>
-                        <th scope="col">Nome</th>
-                        <th scope="col">Email</th>
-                        <th scope="col">Ações</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                  </tbody>
-              </table>
+              <div class="table-responsive">
+                  <table id="list-users" class="table">
+                      <thead class="thead-dark">
+                          <tr>
+                            <th scope="col">Nome</th>
+                            <th scope="col">Email</th>
+                            <th scope="col">Ações</th>
+                          </tr>
+                      </thead>
+                      <tbody>
+                      </tbody>
+                  </table>
+              </div>
             </div>
         </div>
       </div>
@@ -81,7 +85,7 @@ Usuarios
           $('#list-users').DataTable( {
               processing: true,
               //serverSide: true,
-              autoWidth: true,
+            //   autoWidth: true,
               "dom": '<"pull-right"f><"pull-left"l>tip',
               "language": {
                     "lengthMenu": "Exibindo _MENU_ registros por página",
