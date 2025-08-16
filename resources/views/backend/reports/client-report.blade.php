@@ -37,7 +37,7 @@
                             <tr>
                                 <th>{{$o->created_at->format('d/m/Y')}}</th>
                                 <th>#{{$o->id}}</th>
-                                <th>{{$p->product->product_name}}</th>
+                                <th>{{$p?->product?->product_name?? "Produto não encontrado"}}</th>
                                 <th>{{$p->quantity}}</th>
                                 <th>R$ {{number_format($p->price,2,',','.')}}</th>
                                 <th>R$ {{number_format($p->price * $p->quantity,2,',','.')}}</th>

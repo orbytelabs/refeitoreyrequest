@@ -14,7 +14,7 @@ Produtos
           <div class="card-header">
             <div class="overview-wrap">
                 <h5 class="title-5">Produtos</h5>
-                <a href="{{ route('orders.create') }}"  class="au-btn au-btn-icon au-btn--blue">
+                <a href="javascript:void(0)" onclick="openModalCreateType()" class="au-btn au-btn-icon au-btn--blue">
                     <i class="zmdi zmdi-plus"></i>Cadastrar
                 </a>
             </div>

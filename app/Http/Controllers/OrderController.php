@@ -26,7 +26,7 @@ class OrderController extends Controller
     public function create()
     {
         $clients = Client::all();
-        $products = Product::where('is_active', 1)->get();
+        $products = Product::all();
         return view('backend.orders.form', compact('clients', 'products'));
     }
 
@@ -141,7 +141,7 @@ class OrderController extends Controller
     {
         $client = Client::where('name', $client_name)->first();
         if (!$client) {
-            return redirect()->route('home')->withErrors(['Nome incorreto ou cliente não encontrado.']);
+            return redirect()->route('index')->withErrors(['Nome incorreto ou cliente não encontrado.']);
         }
         $products = Product::where('is_active', 1)->get();
         return view('frontend.order', compact('client', 'products'));

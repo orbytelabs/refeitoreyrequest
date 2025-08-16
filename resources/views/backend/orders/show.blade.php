@@ -46,8 +46,8 @@
                                                                     <td>{{ $key + 1 }}</td>
                                                                     <td>
                                                                             <div class="mt-2 text-center">
-                                                                                <img id="previewImageCreate" src="{{ asset($item->product->product_image) }}" alt="Prévia" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
-                                                                                {{ $item->product->product_name }}
+                                                                                <img id="previewImageCreate" src="{{ asset($item?->product?->product_image) }}" alt="Prévia" class="rounded-circle" style="width: 40px; height: 40px; object-fit: cover;">
+                                                                                {{ $item?->product?->product_name?? 'Produto não identificado' }}
                                                                             </div>
                                                                     </td>
                                                                     <td>{{ $item->quantity }}</td>

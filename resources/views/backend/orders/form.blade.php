@@ -25,7 +25,7 @@
 
                 <div class="form-group mt-3">
                     <label for="date">Data do Pedido</label>
-                    <input type="date" id="date" name="date" class="form-control" value="{{ !request()->routeIs('orders.create') ? $order->date->format('Y-m-d') : '' }}" {{ request()->routeIs('orders.create') ? '' : 'disabled' }}>
+                    <input type="date" id="date" name="date" class="form-control" value="{{ !request()->routeIs('orders.create') ? $order->date->format('Y-m-d') : Carbon\Carbon::now()->format('Y-m-d') }}" {{ request()->routeIs('orders.create') ? '' : 'disabled' }} required>
                 </div>
             </div>
         </div>
